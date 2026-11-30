@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PayCheck - Community Reports</title>
+<style>
+:root {
+  --bg:#101522;
+  --card:#1b2536;
+  --green:#36d69a;
+  --white:#f4f7fb;
+  --muted:#aab5c5;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  padding:20px;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+}
+a {color:var(--green);text-decoration:none}
+h1 {margin:15px 0 5px}
+.subtitle {color:var(--muted);font-size:14px;line-height:1.5}
+.card {
+  background:var(--card);
+  border:1px solid #303d52;
+  padding:17px;
+  border-radius:13px;
+  margin:17px 0;
+}
+label {
+  display:block;
+  margin:15px 0 7px;
+  font-size:14px;
+  font-weight:bold;
+}
+input,select,textarea {
+  width:100%;
+  padding:13px;
+  border:1px solid #43516a;
+  border-radius:8px;
+  background:#101522;
+  color:white;
+  font-size:15px;
+}
+textarea {min-height:110px;resize:vertical}
+button {
+  width:100%;
+  padding:14px;
+  margin-top:18px;
+  border:0;
+  border-radius:8px;
+  background:var(--green);
+  color:#101522;
+  font-size:16px;
+  font-weight:bold;
+}
+.notice {
+  background:#302b25;
+  border-left:4px solid #ffbd69;
+  padding:13px;
+  border-radius:7px;
+  font-size:13px;
+  line-height:1.5;
+  margin:15px 0;
+}
+#message {
+  display:none;
+  background:#203b35;
+  padding:13px;
+  border-radius:8px;
+  margin-top:15px;
+  line-height:1.5;
+}
+footer {
+  margin-top:25px;
+  padding-top:15px;
+  border-top:1px solid #303d52;
+  color:var(--muted);
+  font-size:12px;
+}
+</style>
+</head>
+<body>
+
+<a href="database.html">← Back to App Database</a>
+
+<h1>Community Reports</h1>
+<p class="subtitle">
+Help other users understand which earning apps deliver on their promises.
+Share your experience honestly.
+</p>
+
+<div class="notice">
+<strong>Important:</strong> This is currently a demonstration form.
+Reports are not uploaded to a server or saved permanently.
+PayCheck accounts and its secure database are not connected yet.
+Do not enter passwords, banking details, PINs or OTPs.
+</div>
+
+<section class="card">
+<h2>Submit a report</h2>
+
+<form id="reportForm">
+
+<label for="app">App name</label>
+<select id="app" required>
+<option value="">Choose an app</option>
+<option>Freecash</option>
+<option>Mistplay</option>
+<option>LiteShort: Dramas & Rewards</option>
+<option>Other</option>
+</select>
+
+<label for="type">Report type</label>
+<select id="type" required>
+<option value="">Choose report type</option>
+<option>Successful withdrawal</option>
+<option>Failed withdrawal</option>
+<option>Withdrawal rules changed</option>
+<option>Payment method unavailable</option>
+<option>Country availability issue</option>
+<option>Suspicious activity or scam concern</option>
+<option>General app experience</option>
+</select>
+
+<label for="country">Your country</label>
+<input id="country" type="text" placeholder="Example: South Africa" required>
+
+<label for="amount">Withdrawal amount (optional)</label>
+<input id="amount" type="text" placeholder="Example: $10 or R150">
+
+<label for="method">Payment method (optional)</label>
+<select id="method">
+<option value="">Select payment method</option>
+<option>PayPal</option>
+<option>Bank transfer</option>
+<option>Gift card</option>
+<option>Payoneer</option>
+<option>Other</option>
+<option>Not applicable</option>
+</select>
+
+<label for="date">Date of experience (optional)</label>
+<input id="date" type="date">
+
+<label for="description">Describe your experience</label>
+<textarea id="description" required
+placeholder="What happened? Include relevant details such as withdrawal dates, messages received and any conditions you encountered."></textarea>
+
+<label for="evidence">Evidence description (optional)</label>
+<textarea id="evidence"
+placeholder="Describe any payment confirmation, transaction reference or screenshot you have. Do not include private account information."></textarea>
+
+<label for="honest">
+<input id="honest" type="checkbox" required style="width:auto">
+I confirm this report describes my genuine experience.
+</label>
+
+<button type="submit">Submit report</button>
+
+<div id="message"></div>
+</form>
+</section>
+
+<footer>
+PayCheck · Find apps that actually pay.<br><br>
+Reports must be honest and must not contain passwords,
+banking credentials, personal identification numbers or OTPs.
+A submitted report is not automatically verified.
+</footer>
+
+<script>
+document.getElementById("reportForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const app = document.getElementById("app").value;
+  const type = document.getElementById("type").value;
+  const country = document.getElementById("country").value;
+  const description = document.getElementById("description").value;
+
+  if (!app || !type || !country.trim() || !description.trim()) {
+    alert("Please complete all required fields.");
+    return;
+  }
+
+  const message = document.getElementById("message");
+
+  message.style.display = "block";
+  message.innerHTML =
+    "<strong>Demonstration successful!</strong><br>" +
+    "Your report form is working, but the report has NOT been sent or saved. " +
+    "A secure PayCheck database connection is still required.";
+
+  message.scrollIntoView({behavior:"smooth",block:"center"});
+});
+</script>
+
+</body>
+</html>

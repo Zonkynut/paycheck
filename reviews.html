@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PayCheck - App Reviews</title>
+<style>
+:root {
+  --bg:#101522;
+  --card:#1b2536;
+  --green:#36d69a;
+  --white:#f4f7fb;
+  --muted:#aab5c5;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;padding:20px;background:var(--bg);
+  color:var(--white);font-family:Arial,sans-serif;
+}
+a {color:var(--green);text-decoration:none}
+h1 {margin:15px 0 5px}
+.subtitle {color:var(--muted);font-size:14px;line-height:1.5}
+.card {
+  background:var(--card);border:1px solid #303d52;
+  border-radius:13px;padding:17px;margin:17px 0;
+}
+label {
+  display:block;margin:15px 0 7px;font-weight:bold;font-size:14px;
+}
+input,select,textarea {
+  width:100%;padding:13px;border:1px solid #43516a;
+  border-radius:8px;background:#101522;color:white;font-size:15px;
+}
+textarea {min-height:120px;resize:vertical}
+button {
+  padding:12px 15px;border:0;border-radius:8px;
+  background:var(--green);color:#101522;
+  font-weight:bold;cursor:pointer;
+}
+.submit {width:100%;margin-top:18px;font-size:16px}
+.review {
+  background:#121c2b;padding:14px;border-radius:9px;margin:12px 0;
+}
+.review h3 {margin:0 0 7px}
+.review p {font-size:14px;line-height:1.5}
+.review small {color:var(--muted)}
+.review button {
+  background:#493039;color:#ffaaaa;padding:8px 11px;
+}
+.notice {
+  background:#302b25;border-left:4px solid #ffbd69;
+  padding:13px;border-radius:7px;font-size:13px;line-height:1.5;
+}
+#message {
+  display:none;background:#203b35;padding:13px;
+  border-radius:8px;margin-top:14px;font-size:14px;
+}
+#empty {color:var(--muted);font-size:14px}
+footer {
+  border-top:1px solid #303d52;padding-top:16px;
+  margin-top:25px;color:var(--muted);font-size:12px;
+}
+</style>
+</head>
+<body>
+
+<a href="index.html">← Back to Home</a>
+
+<h1>Community Reviews</h1>
+<p class="subtitle">
+Share your honest experience and help other people make better decisions.
+</p>
+
+<div class="notice">
+<strong>Demonstration mode:</strong> Reviews are stored only on this
+device. They are not published online or visible to other users.
+Do not include private information.
+</div>
+
+<section class="card">
+<h2>Write a Review</h2>
+
+<form id="reviewForm">
+
+<label for="app">Choose an app</label>
+<select id="app" required>
+<option value="">Select an app</option>
+<option value="freecash">Freecash</option>
+<option value="mistplay">Mistplay</option>
+<option value="liteshort">LiteShort: Dramas & Rewards</option>
+</select>
+
+<label for="rating">Your rating</label>
+<select id="rating" required>
+<option value="">Select a rating</option>
+<option value="5">★★★★★ - Excellent</option>
+<option value="4">★★★★☆ - Good</option>
+<option value="3">★★★☆☆ - Average</option>
+<option value="2">★★☆☆☆ - Poor</option>
+<option value="1">★☆☆☆☆ - Very poor</option>
+</select>
+
+<label for="experience">Your experience</label>
+<textarea id="experience" required maxlength="1000"
+placeholder="Tell us what happened. Did the app work as advertised? Were you able to withdraw rewards?"></textarea>
+
+<button class="submit" type="submit">Save My Review</button>
+<div id="message"></div>
+</form>
+</section>
+
+<section class="card">
+<h2>My Saved Reviews</h2>
+<div id="reviews">
+<p id="empty">You haven't written any reviews yet.</p>
+</div>
+</section>
+
+<footer>
+PayCheck · Find apps that actually pay.<br><br>
+Reviews are personal experiences, not proof of payment.
+Independent verification is required before an app can receive
+a Verified payout status.
+</footer>
+
+<script>
+const KEY = "paycheck_reviews";
+
+const appNames = {
+  freecash:"Freecash",
+  mistplay:"Mistplay",
+  liteshort:"LiteShort: Dramas & Rewards"
+};
+
+function getReviews() {
+  try {
+    return JSON.parse(localStorage.getItem(KEY)) || [];
+  } catch(error) {
+    return [];
+  }
+}
+
+function showReviews() {
+  const container = document.getElementById("reviews");
+  const reviews = getReviews();
+
+  container.innerHTML = "";
+
+  if (reviews.length === 0) {
+    const empty = document.createElement("p");
+    empty.id = "empty";
+    empty.textContent = "You haven't written any reviews yet.";
+    container.appendChild(empty);
+    return;
+  }
+
+  reviews.forEach((review,index) => {
+    const box = document.createElement("div");
+    box.className = "review";
+
+    const heading = document.createElement("h3");
+    heading.textContent = appNames[review.app] || review.app;
+
+    const stars = document.createElement("div");
+    stars.textContent = "★".repeat(review.rating) +
+      "☆".repeat(5-review.rating);
+
+    const description = document.createElement("p");
+    description.textContent = review.experience;
+
+    const date = document.createElement("small");
+    date.textContent = "Saved locally · " + review.date;
+
+    const remove = document.createElement("button");
+    remove.textContent = "Delete review";
+    remove.addEventListener("click", () => {
+      const updated = getReviews();
+      updated.splice(index,1);
+      localStorage.setItem(KEY,JSON.stringify(updated));
+      showReviews();
+    });
+
+    box.append(heading,stars,description,date,remove);
+    container.appendChild(box);
+  });
+}
+
+document.getElementById("reviewForm").addEventListener("submit",event => {
+  event.preventDefault();
+
+  const app = document.getElementById("app").value;
+  const rating = Number(document.getElementById("rating").value);
+  const experience = document.getElementById("experience").value.trim();
+
+  if (!app || !rating || !experience) {
+    alert("Please complete all required fields.");
+    return;
+  }
+
+  const reviews = getReviews();
+
+  reviews.unshift({
+    app,
+    rating,
+    experience,
+    date:new Date().toLocaleDateString()
+  });
+
+  localStorage.setItem(KEY,JSON.stringify(reviews));
+
+  document.getElementById("reviewForm").reset();
+
+  const message = document.getElementById("message");
+  message.textContent =
+    "Your review has been saved on this device!";
+  message.style.display = "block";
+
+  showReviews();
+});
+
+showReviews();
+</script>
+
+</body>
+</html>

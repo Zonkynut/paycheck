@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Details | PayCheck</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101522;color:#fff;font-family:Arial,sans-serif}
+header{background:#1b2536;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#36d69a}
+a{color:#36d69a;text-decoration:none}
+main{max-width:750px;margin:auto;padding:20px}
+.card{background:#1b2536;padding:18px;border-radius:13px;margin:18px 0}
+h1{margin-bottom:8px}
+h2{margin-top:0}
+.muted{color:#aab5c5;font-size:14px;line-height:1.5}
+.status{display:inline-block;background:#34445b;padding:7px 11px;border-radius:20px;font-size:13px;margin:5px 0}
+.row{padding:10px 0;border-bottom:1px solid #34445b}
+.row:last-child{border:0}
+.row strong{display:block;margin-bottom:5px}
+.btn{display:inline-block;background:#36d69a;color:#101522;padding:12px 16px;border-radius:8px;font-weight:bold;margin:6px 5px 6px 0;border:0;cursor:pointer}
+.btn.secondary{background:#34445b;color:white}
+.review{border-top:1px solid #34445b;padding:14px 0}
+.review:first-child{border-top:0}
+.stars{color:#ffd166;font-size:19px;letter-spacing:2px}
+.empty{color:#aab5c5;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">PayCheck</div>
+<a href="database.html">← App Database</a>
+</header>
+
+<main>
+<div id="appContent"></div>
+</main>
+
+<script>
+const apps = {
+ freecash: {
+  name:"Freecash",
+  category:"Games & Rewards",
+  developer:"Almedia",
+  website:"https://freecash.com/",
+  description:"Freecash offers rewards for completing tasks, playing games and taking surveys. Available tasks and rewards depend on your country.",
+  cost:"Free to join. Some game offers may require purchases.",
+  withdrawal:"First PayPal cash-out is generally $25, but this can vary by region. Later withdrawals may have a lower minimum.",
+  payment:"PayPal and other methods depending on country.",
+  countries:"PayPal is officially supported in South Africa. Individual offers may have different country restrictions.",
+  evidence:"Official payout terms are documented. Independent payout evidence has not been independently verified by PayCheck.",
+  assessment:"Use caution. Check the reward requirements and withdrawal conditions before spending time or money.",
+  status:"Payout terms documented — independent verification pending"
+ },
+ mistplay: {
+  name:"Mistplay",
+  category:"Games & Rewards",
+  developer:"MISTPLAY",
+  website:"https://www.mistplay.com/",
+  description:"Mistplay rewards eligible users for playing selected mobile games. Rewards and available games vary by region.",
+  cost:"Free to join. Optional game purchases may exist.",
+  withdrawal:"No universal cash withdrawal minimum. Redemption depends on the rewards offered in your region.",
+  payment:"Gift cards and other rewards depending on country. PayPal availability varies.",
+  countries:"Reward availability in South Africa has not been confirmed.",
+  evidence:"Developer information describes its rewards system. Independent payout evidence for South Africa has not been verified.",
+  assessment:"Check the rewards catalogue in your region before investing time.",
+  status:"Country availability uncertain"
+ },
+ liteshort: {
+  name:"LiteShort: Dramas & Rewards",
+  category:"Short Dramas & Rewards",
+  developer:"OctoPaul Limited",
+  website:"https://play.google.com/store/search?q=LiteShort&c=apps",
+  description:"LiteShort advertises short dramas and coin rewards for eligible viewing activities.",
+  cost:"Advertised as free. Check for optional purchases and conditions.",
+  withdrawal:"Developer advertises PayPal withdrawals from US$10, subject to eligibility and review.",
+  payment:"PayPal, according to developer claims.",
+  countries:"South African eligibility has not been confirmed.",
+  evidence:"The advertised payout is a developer claim. PayCheck has not independently verified successful withdrawals.",
+  assessment:"Treat the cash rewards as unverified until reliable payout evidence is available.",
+  status:"Unverified payout claim"
+ }
+};
+
+function getReviews(){
+ try{
+  const data=JSON.parse(localStorage.getItem("paycheck_reviews")||"[]");
+  return Array.isArray(data)?data:[];
+ }catch(error){
+  return [];
+ }
+}
+
+function showApp(){
+ const params=new URLSearchParams(window.location.search);
+ const id=params.get("id");
+ const app=apps[id];
+ const content=document.getElementById("appContent");
+
+ if(!app){
+  content.innerHTML='<div class="card"><h1>App not found</h1><p class="muted">We could not find that app in the PayCheck database.</p><a class="btn" href="database.html">Return to Database</a></div>';
+  return;
+ }
+
+ const reviews=getReviews().filter(review=>review.app===id);
+ const average=reviews.length?
+  reviews.reduce((total,review)=>total+Number(review.rating||0),0)/reviews.length:0;
+
+ const stars=average?
+  "★".repeat(Math.round(average))+"☆".repeat(5-Math.round(average)):
+  "☆☆☆☆☆";
+
+ content.innerHTML=`
+ <h1>${app.name}</h1>
+ <p class="muted">${app.category}</p>
+ <span class="status">${app.status}</span>
+
+ <div class="card">
+ <h2>App Information</h2>
+ <p>${app.description}</p>
+ <div class="row"><strong>Developer</strong>${app.developer}</div>
+ <div class="row"><strong>Cost</strong>${app.cost}</div>
+ <div class="row"><strong>Minimum Withdrawal</strong>${app.withdrawal}</div>
+ <div class="row"><strong>Payment Methods</strong>${app.payment}</div>
+ <div class="row"><strong>Country Availability</strong>${app.countries}</div>
+ <div class="row"><strong>Payout Evidence</strong>${app.evidence}</div>
+ <div class="row"><strong>PayCheck Assessment</strong>${app.assessment}</div>
+ <a class="btn" href="${app.website}" target="_blank" rel="noopener">Official App / Website</a>
+ </div>
+
+ <div class="card">
+ <h2>Community Reviews</h2>
+ <div class="stars">${stars}</div>
+ <p><strong>${average?average.toFixed(1):"No rating yet"} / 5</strong></p>
+ <p class="muted">${reviews.length} review(s) saved on this device for ${app.name}.</p>
+ <a class="btn" href="reviews.html">Write a Review</a>
+ <div id="reviewList"></div>
+ <p class="muted">These are local demonstration reviews saved on this device. They are not public or independently verified.</p>
+ </div>
+
+ <a class="btn secondary" href="database.html">Back to Database</a>
+ `;
+
+ const list=document.getElementById("reviewList");
+
+ if(reviews.length===0){
+  list.innerHTML='<p class="empty">No reviews saved for this app yet. Be the first to share your experience.</p>';
+  return;
+ }
+
+ reviews.slice().reverse().forEach(review=>{
+  const item=document.createElement("div");
+  item.className="review";
+
+  const rating=document.createElement("div");
+  rating.className="stars";
+  rating.textContent="★".repeat(Math.max(0,Math.min(5,Number(review.rating)||0)))+
+   "☆".repeat(5-Math.max(0,Math.min(5,Number(review.rating)||0)));
+
+  const date=document.createElement("p");
+  date.className="muted";
+  date.textContent=review.date||"Date not provided";
+
+  const experience=document.createElement("p");
+  experience.textContent=review.experience||"No written review.";
+
+  item.appendChild(rating);
+  item.appendChild(date);
+  item.appendChild(experience);
+  list.appendChild(item);
+ });
+}
+
+showApp();
+</script>
+
+</body>
+</html>
+
+
+
+

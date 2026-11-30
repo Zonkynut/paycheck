@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
+<title>PayCheck - Login</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #101522;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.logo {
+  text-align: center;
+  font-size: 35px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #36d69a;
+}
+
+.subtitle {
+  text-align: center;
+  color: #aab5c7;
+  margin-bottom: 45px;
+}
+
+h2 {
+  font-size: 25px;
+}
+
+.description {
+  color: #aab5c7;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+label {
+  display: block;
+  margin: 18px 0 8px;
+  font-size: 13px;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  background: #202b3d;
+  border: 1px solid #344158;
+  border-radius: 10px;
+  color: white;
+  font-size: 15px;
+}
+
+.forgot {
+  text-align: right;
+  color: #36d69a;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 28px;
+  border: none;
+  border-radius: 10px;
+  background: #36d69a;
+  color: #101522;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.signup {
+  text-align: center;
+  color: #aab5c7;
+  margin-top: 25px;
+  font-size: 14px;
+}
+
+.signup a {
+  color: #36d69a;
+  text-decoration: none;
+}
+
+.notice {
+  text-align: center;
+  color: #8493a9;
+  font-size: 11px;
+  margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">Pay<span>Check</span></div>
+<div class="subtitle">Find apps that actually pay.</div>
+
+<h2>Welcome back!</h2>
+
+<p class="description">
+Sign in to continue discovering legitimate earning apps.
+</p>
+
+<form onsubmit="loginUser(event)">
+
+<label>Email address</label>
+<input type="email" id="email"
+placeholder="Enter your email" required>
+
+<label>Password</label>
+<input type="password" id="password"
+placeholder="Enter your password" required>
+
+<div class="forgot">Forgot password?</div>
+
+<button type="submit">Log In</button>
+
+</form>
+
+<div id="message"></div>
+
+<div class="signup">
+New to PayCheck? <a href="register.html">Create an account</a>
+</div>
+
+<p class="notice">
+Secure account services will be connected in a later stage.
+</p>
+
+</div>
+
+<script>
+function loginUser(event) {
+  event.preventDefault();
+
+  document.getElementById("message").innerHTML =
+  "<p style='color:#ffcc69'>Login services are not connected yet.</p>";
+}
+</script>
+
+</body>
+</html>

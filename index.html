@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PayCheck - Find Apps That Actually Pay</title>
+
+<meta name="theme-color" content="#101522">
+<meta name="description" content="Discover earning games and short-drama apps. Check payout evidence, withdrawal rules and payment methods.">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101522;color:#fff;font-family:Arial,sans-serif;padding-bottom:85px}
+header{background:#1b2536;padding:18px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:bold;color:#36d69a}
+.login{color:#36d69a;text-decoration:none;font-size:14px}
+main{max-width:850px;margin:auto;padding:20px}
+.hero{padding:30px 20px;text-align:center;background:linear-gradient(145deg,#1b2536,#263b4c);border-radius:16px;margin-top:15px}
+.hero h1{font-size:30px;margin:0 0 12px}
+.hero h1 span{color:#36d69a}
+.hero p{color:#c3cedc;line-height:1.6}
+.search{display:flex;gap:8px;margin-top:22px}
+.search input{flex:1;min-width:0;padding:14px;border-radius:8px;border:1px solid #40516a;background:#101522;color:white;font-size:15px}
+button,.btn{background:#36d69a;color:#101522;border:0;border-radius:8px;padding:13px 17px;font-weight:bold;text-decoration:none;cursor:pointer}
+.section-title{margin-top:30px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:#1b2536;border-radius:12px;padding:18px}
+.card h3{margin-top:0}
+.card p{color:#aab5c5;font-size:14px;line-height:1.5}
+.card a{color:#36d69a;text-decoration:none;font-weight:bold}
+.icon{font-size:28px;margin-bottom:10px}
+.notice{background:#263449;border-left:4px solid #36d69a;padding:15px;border-radius:8px;color:#cbd5e1;font-size:14px;line-height:1.5;margin-top:20px}
+.features{padding-left:20px;color:#cbd5e1;line-height:2}
+footer{text-align:center;color:#78869b;padding:25px;font-size:13px}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;background:#1b2536;border-top:1px solid #34445b;display:flex;justify-content:space-around;align-items:center;padding:9px 2px calc(9px + env(safe-area-inset-bottom));z-index:100}
+.bottom-nav a{color:#aab5c5;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;flex:1;min-width:0}
+.nav-icon{font-size:19px}
+.bottom-nav a:hover,.bottom-nav a.active{color:#36d69a}
+@media(max-width:420px){
+main{padding:14px}
+.hero h1{font-size:26px}
+.grid{gap:10px}
+.card{padding:13px}
+.bottom-nav a{font-size:9px}
+.nav-icon{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">PayCheck</div>
+<a class="login" href="login.html">Log In / Register</a>
+</header>
+
+<main>
+
+<section class="hero">
+<h1>Find Apps That <span>Actually Pay.</span></h1>
+<p>Discover earning games and short-drama apps. Check withdrawal rules, payment methods, country availability and real user experiences before wasting your time.</p>
+
+<form class="search" action="database.html" method="GET">
+<input type="search" name="search" placeholder="Search games or drama apps..." aria-label="Search apps">
+<button type="submit">Search</button>
+</form>
+</section>
+
+<h2 class="section-title">Explore PayCheck</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">🎮</div>
+<h3>Games & Rewards</h3>
+<p>Explore games and reward platforms that advertise cash or other rewards.</p>
+<a href="database.html?type=game">Explore Games →</a>
+</div>
+
+<div class="card">
+<div class="icon">🎬</div>
+<h3>Short Dramas</h3>
+<p>Discover drama apps that claim to reward viewers for watching content.</p>
+<a href="database.html?type=drama">Explore Dramas →</a>
+</div>
+
+<div class="card">
+<div class="icon">📱</div>
+<h3>Device Scanner</h3>
+<p>Check the scanner section for information about identifying installed earning apps.</p>
+<a href="#scanner">Open Scanner →</a>
+</div>
+
+<div class="card">
+<div class="icon">📋</div>
+<h3>Payout Reports</h3>
+<p>Read about payout experiences and report failed or successful withdrawals.</p>
+<a href="reports.html">View Reports →</a>
+</div>
+
+<div class="card">
+<div class="icon">⭐</div>
+<h3>App Reviews</h3>
+<p>Share your experience and read reviews saved on your device.</p>
+<a href="reviews.html">View Reviews →</a>
+</div>
+
+<div class="card">
+<div class="icon">👤</div>
+<h3>Your Profile</h3>
+<p>Manage your saved apps and view your contributions.</p>
+<a href="profile.html">My Profile →</a>
+</div>
+
+</div>
+
+<section class="card" id="scanner" style="margin-top:20px">
+<div class="icon">🔍</div>
+<h2>App Scanner</h2>
+<p>Our planned Android scanner will focus on installed games and short-drama apps that advertise rewards.</p>
+<p>Device scanning is not connected in this website version. A native Android app will be needed to inspect installed apps.</p>
+<a href="profile.html">View Your Profile →</a>
+</section>
+
+<section class="card" style="margin-top:20px">
+<h2>How PayCheck Works</h2>
+<ul class="features">
+<li>Explore earning games and short-drama apps.</li>
+<li>Check minimum withdrawal requirements.</li>
+<li>Compare payment methods and country availability.</li>
+<li>Look for payout evidence and user complaints.</li>
+<li>Share your own experiences with the community.</li>
+</ul>
+</section>
+
+<div class="notice">
+<strong>Important:</strong> An app advertising cash rewards does not guarantee that you will receive money. PayCheck distinguishes developer claims from independently verified payout evidence. Always check the conditions before spending money or personal information.
+</div>
+
+</main>
+
+<footer>
+PayCheck — Find apps that actually pay.<br>
+Helping users make informed decisions.
+</footer>
+
+<nav class="bottom-nav">
+<a href="index.html" class="active"><span class="nav-icon">🏠</span><span>Home</span></a>
+<a href="database.html?type=game"><span class="nav-icon">🎮</span><span>Games</span></a>
+<a href="database.html?type=drama"><span class="nav-icon">🎬</span><span>Dramas</span></a>
+<a href="#scanner"><span class="nav-icon">📱</span><span>Scanner</span></a>
+<a href="reports.html"><span class="nav-icon">📋</span><span>Reports</span></a>
+<a href="reviews.html"><span class="nav-icon">⭐</span><span>Reviews</span></a>
+<a href="profile.html"><span class="nav-icon">👤</span><span>Profile</span></a>
+</nav>
+
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(function (error) {
+        console.log("Service worker registration failed:", error);
+      });
+  });
+}
+</script>
+
+</body>
+</html>
+
+
+
+

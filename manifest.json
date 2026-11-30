@@ -1,0 +1,27 @@
+
+{
+  "name": "PayCheck - Find Apps That Actually Pay",
+  "short_name": "PayCheck",
+  "description": "Discover earning games and short-drama apps, check payout evidence and share experiences.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101522",
+  "theme_color": "#101522",
+  "categories": ["finance", "entertainment", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

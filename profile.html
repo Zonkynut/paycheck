@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile | PayCheck</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101522;color:#fff;font-family:Arial,sans-serif}
+header{padding:18px 20px;background:#1b2536;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#36d69a}
+a{color:#36d69a;text-decoration:none}
+main{max-width:750px;margin:auto;padding:20px}
+h1{margin-bottom:5px}
+.subtitle{color:#aab5c5;margin-top:0}
+.card{background:#1b2536;border-radius:13px;padding:18px;margin:18px 0}
+.profile-top{display:flex;align-items:center;gap:15px}
+.avatar{width:60px;height:60px;border-radius:50%;background:#36d69a;color:#101522;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:bold}
+.muted{color:#aab5c5;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:#263449;padding:15px;border-radius:10px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#36d69a;margin-bottom:5px}
+.stat span{font-size:13px;color:#c5ceda}
+.btn{display:inline-block;background:#36d69a;color:#101522;padding:11px 15px;border-radius:8px;font-weight:bold;border:0;cursor:pointer;margin:5px 5px 5px 0}
+.btn.secondary{background:#34445b;color:white}
+.btn.danger{background:#a63d4b;color:white}
+.saved-item{border-top:1px solid #34445b;padding:14px 0}
+.saved-item:first-child{border-top:0}
+.saved-item h3{margin:0 0 8px}
+.empty{color:#aab5c5;padding:10px 0}
+footer{text-align:center;color:#778397;padding:25px;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">PayCheck</div>
+<a href="index.html">← Home</a>
+</header>
+
+<main>
+<h1>My Profile</h1>
+<p class="subtitle">Your PayCheck account and activity.</p>
+
+<section class="card">
+<div class="profile-top">
+<div class="avatar">U</div>
+<div>
+<h2 style="margin:0 0 5px">Guest User</h2>
+<div class="muted">Not logged in</div>
+</div>
+</div>
+<p class="muted">Create a free account to participate in the PayCheck community.</p>
+<a class="btn" href="login.html">Log In</a>
+<a class="btn secondary" href="register.html">Register</a>
+</section>
+
+<section class="card">
+<h2>My Activity</h2>
+<div class="stats">
+<div class="stat">
+<strong id="reviewCount">0</strong>
+<span>App Reviews</span>
+</div>
+<div class="stat">
+<strong>0</strong>
+<span>Payout Reports</span>
+</div>
+<div class="stat">
+<strong>0</strong>
+<span>Evidence Submitted</span>
+</div>
+<div class="stat">
+<strong id="savedCount">0</strong>
+<span>Saved Apps</span>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>My Contributions</h2>
+<p class="muted">Share your experience and help others find apps that actually pay.</p>
+<a class="btn" href="reviews.html">Write / View My Reviews</a>
+<a class="btn secondary" href="reports.html">Submit a Payout Report</a>
+<p class="muted">Reviews and reports are currently saved as local demonstrations on this device. They are not published to a public database.</p>
+</section>
+
+<section class="card">
+<h2>My Saved Apps</h2>
+<p class="muted">Apps you have saved from the PayCheck database.</p>
+<div id="savedApps">
+<p class="empty">Loading saved apps...</p>
+</div>
+</section>
+
+<section class="card">
+<h2>Account Settings</h2>
+<p class="muted">Account editing and secure account management will be available when PayCheck's account system is connected.</p>
+<a class="btn secondary" href="login.html">Account Login</a>
+</section>
+
+</main>
+
+<footer>PayCheck — Find apps that actually pay.</footer>
+
+<script>
+const appNames = {
+ freecash: "Freecash",
+ mistplay: "Mistplay",
+ liteshort: "LiteShort: Dramas & Rewards"
+};
+
+function getStoredData(key) {
+ try {
+  const data = JSON.parse(localStorage.getItem(key) || "[]");
+  return Array.isArray(data) ? data : [];
+ } catch (error) {
+  return [];
+ }
+}
+
+function loadProfile() {
+ const reviews = getStoredData("paycheck_reviews");
+ const favourites = getStoredData("paycheck_favourites");
+
+ document.getElementById("reviewCount").textContent = reviews.length;
+ document.getElementById("savedCount").textContent = favourites.length;
+
+ const container = document.getElementById("savedApps");
+
+ if (favourites.length === 0) {
+  container.innerHTML = '<p class="empty">You have not saved any apps yet. Visit the <a href="database.html">app database</a> to save some.</p>';
+  return;
+ }
+
+ container.innerHTML = "";
+
+ favourites.forEach(id => {
+  const name = appNames[id] || id;
+
+  const item = document.createElement("div");
+  item.className = "saved-item";
+
+  const heading = document.createElement("h3");
+  heading.textContent = name;
+
+  const view = document.createElement("a");
+  view.className = "btn";
+  view.href = "app-details.html?id=" + encodeURIComponent(id);
+  view.textContent = "View Details";
+
+  const remove = document.createElement("button");
+  remove.className = "btn danger";
+  remove.textContent = "Remove";
+  remove.onclick = function() {
+   const updated = getStoredData("paycheck_favourites").filter(app => app !== id);
+   localStorage.setItem("paycheck_favourites", JSON.stringify(updated));
+   loadProfile();
+  };
+
+  item.appendChild(heading);
+  item.appendChild(view);
+  item.appendChild(remove);
+  container.appendChild(item);
+ });
+}
+
+loadProfile();
+</script>
+
+</body>
+</html>
+
+

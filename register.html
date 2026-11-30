@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
+<title>PayCheck - Create Account</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101522;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.logo {
+  font-size: 34px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.logo span {
+  color: #36d69a;
+}
+
+.subtitle {
+  text-align: center;
+  color: #aab5c7;
+  margin-bottom: 30px;
+}
+
+h2 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.description {
+  color: #aab5c7;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  margin: 16px 0 8px;
+  font-size: 13px;
+  color: #d5deeb;
+}
+
+input, select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #344158;
+  background: #202b3d;
+  color: white;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+select option {
+  background: #202b3d;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 10px;
+  background: #36d69a;
+  color: #101522;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.login {
+  text-align: center;
+  color: #aab5c7;
+  font-size: 14px;
+  margin-top: 22px;
+}
+
+.login span {
+  color: #36d69a;
+}
+
+.notice {
+  color: #8493a9;
+  font-size: 11px;
+  text-align: center;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">Pay<span>Check</span></div>
+<div class="subtitle">Find apps that actually pay.</div>
+
+<h2>Create your account</h2>
+<p class="description">
+Join the community. Discover genuine earning opportunities.
+</p>
+
+<form onsubmit="registerUser(event)">
+
+<label>Username</label>
+<input type="text" id="username"
+placeholder="Choose a username" required>
+
+<label>Email address</label>
+<input type="email" id="email"
+placeholder="Enter your email" required>
+
+<label>Password</label>
+<input type="password" id="password"
+placeholder="Create a password" minlength="8" required>
+
+<label>Confirm password</label>
+<input type="password" id="confirm"
+placeholder="Confirm your password" required>
+
+<label>Your country</label>
+<select id="country" required>
+<option value="">Select your country</option>
+<option>South Africa</option>
+<option>United Kingdom</option>
+<option>United States</option>
+<option>Canada</option>
+<option>Australia</option>
+<option>India</option>
+<option>Nigeria</option>
+<option>Other</option>
+</select>
+
+<button type="submit">Create Account</button>
+
+</form>
+
+<div id="message"></div>
+
+<div class="login">
+Already registered? <span>Log in</span>
+</div>
+
+<p class="notice">
+Your information must be protected.
+Account registration will be activated after secure authentication is connected.
+</p>
+
+</div>
+
+<script>
+function registerUser(event) {
+  event.preventDefault();
+
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirm").value;
+
+  if (password !== confirm) {
+    document.getElementById("message").innerHTML =
+    "<p style='color:#ff7373'>Passwords do not match.</p>";
+    return;
+  }
+
+  document.getElementById("message").innerHTML =
+  "<p style='color:#36d69a'>Registration form looks good! Account services are not connected yet.</p>";
+}
+</script>
+
+</body>
+</html>
