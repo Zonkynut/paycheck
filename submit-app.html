@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
+<title>Submit an App | PayCheck</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101522;color:white;font-family:Arial,sans-serif}
+header{background:#1b2536;padding:18px;text-align:center;border-bottom:1px solid #344258}
+header h1{color:#36d69a;margin:0}
+header p{color:#aab7ca;font-size:13px}
+main{max-width:650px;margin:auto;padding:18px}
+a{color:#36d69a;text-decoration:none}
+.back{display:inline-block;margin-bottom:20px}
+.card{background:#1b2536;border:1px solid #344258;border-radius:12px;padding:18px}
+h2{margin-top:0}
+h3{color:#36d69a}
+label{display:block;margin-top:14px;font-size:14px;font-weight:bold}
+input,select,textarea{width:100%;padding:13px;margin-top:7px;border:1px solid #45536a;border-radius:8px;background:#101522;color:white;font-size:14px}
+textarea{min-height:95px;resize:vertical}
+button{width:100%;padding:14px;background:#36d69a;color:#101522;border:0;border-radius:8px;font-weight:bold;margin-top:20px;font-size:15px}
+.note{background:#26364a;padding:12px;border-radius:8px;color:#c6d5e8;font-size:13px;line-height:1.5;margin:15px 0}
+.success{display:none;background:#173e32;border:1px solid #36d69a;padding:14px;border-radius:9px;margin-top:15px;line-height:1.5}
+.submission{background:#26364a;padding:13px;border-radius:8px;margin-top:12px;font-size:13px;line-height:1.6}
+footer{text-align:center;color:#8190a5;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>PayCheck</h1>
+<p>Find apps that actually pay.</p>
+</header>
+
+<main>
+<a class="back" href="index.html">← Back to Home</a>
+
+<div class="card">
+<h2>Submit a Missing App</h2>
+<p>Found a game or short-drama app that isn't listed in PayCheck? Tell us about it.</p>
+
+<div class="note">
+<strong>Important:</strong> Submitting an app does not mean it is approved or verified. Our goal is to investigate its reward claims and actual payout evidence.
+</div>
+
+<form id="submitForm">
+
+<label for="appName">App name *</label>
+<input id="appName" required maxlength="100" placeholder="Enter the app name">
+
+<label for="appType">App category *</label>
+<select id="appType" required>
+<option value="">Choose category</option>
+<option value="Game">Game / Earning App</option>
+<option value="Short Drama">Short Drama App</option>
+</select>
+
+<label for="developer">Developer name</label>
+<input id="developer" maxlength="100" placeholder="Developer or company">
+
+<label for="playLink">Google Play listing link</label>
+<input id="playLink" type="url" placeholder="https://play.google.com/...">
+
+<label for="country">Your country *</label>
+<select id="country" required>
+<option value="">Select your country</option>
+<option>South Africa</option>
+<option>United Kingdom</option>
+<option>United States</option>
+<option>India</option>
+<option>Philippines</option>
+<option>Nigeria</option>
+<option>Kenya</option>
+<option>Australia</option>
+<option>Canada</option>
+<option>Germany</option>
+<option>Other</option>
+</select>
+
+<label for="claims">Does this app claim to pay real money? *</label>
+<select id="claims" required>
+<option value="">Choose an answer</option>
+<option value="Yes">Yes</option>
+<option value="No">No</option>
+<option value="Not sure">Not sure</option>
+</select>
+
+<label for="payment">Advertised payment methods</label>
+<input id="payment" maxlength="200" placeholder="PayPal, bank transfer, gift cards, etc.">
+
+<label for="minimum">Advertised minimum withdrawal</label>
+<input id="minimum" maxlength="100" placeholder="Example: $5 or R100">
+
+<label for="experience">Why should PayCheck investigate this app? *</label>
+<textarea id="experience" required maxlength="1500" placeholder="Tell us where you found it, what it claims, and anything important you noticed."></textarea>
+
+<label>
+<input id="honest" type="checkbox" required style="width:auto">
+ I confirm that this information is honest to the best of my knowledge.
+</label>
+
+<button type="submit">Submit App for Review</button>
+</form>
+
+<div class="success" id="success">
+<strong>App submission saved!</strong>
+<p>Your submission has been saved on this device as a demonstration. It has not yet been sent to PayCheck's central database or reviewed by our team.</p>
+</div>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h3>Your Submitted Apps</h3>
+<div id="submissions">No apps submitted on this device yet.</div>
+</div>
+
+</main>
+
+<footer>PayCheck · Community-powered payout research</footer>
+
+<script>
+const form=document.getElementById("submitForm");
+const success=document.getElementById("success");
+const submissions=document.getElementById("submissions");
+
+function getSubmissions(){
+try{
+return JSON.parse(localStorage.getItem("paycheck_submissions")||"[]");
+}catch(e){
+return [];
+}
+}
+
+function showSubmissions(){
+const items=getSubmissions();
+submissions.innerHTML="";
+
+if(items.length===0){
+submissions.textContent="No apps submitted on this device yet.";
+return;
+}
+
+items.slice().reverse().forEach(item=>{
+const card=document.createElement("div");
+card.className="submission";
+
+const name=document.createElement("strong");
+name.textContent=item.name;
+
+const info=document.createElement("p");
+info.textContent=item.type+" · "+item.country+" · Submitted for review";
+
+const date=document.createElement("small");
+date.textContent="Submitted: "+item.date;
+
+card.append(name,info,date);
+submissions.appendChild(card);
+});
+}
+
+form.addEventListener("submit",function(event){
+event.preventDefault();
+
+const link=document.getElementById("playLink").value.trim();
+
+if(link){
+try{
+const parsed=new URL(link);
+if(parsed.protocol!=="https:"&&parsed.protocol!=="http:"){
+throw new Error("Invalid link");
+}
+}catch(e){
+alert("Please enter a valid web link.");
+return;
+}
+}
+
+const item={
+name:document.getElementById("appName").value.trim(),
+type:document.getElementById("appType").value,
+developer:document.getElementById("developer").value.trim(),
+link:link,
+country:document.getElementById("country").value,
+claims:document.getElementById("claims").value,
+payment:document.getElementById("payment").value.trim(),
+minimum:document.getElementById("minimum").value.trim(),
+experience:document.getElementById("experience").value.trim(),
+date:new Date().toLocaleDateString()
+};
+
+const items=getSubmissions();
+items.push(item);
+localStorage.setItem("paycheck_submissions",JSON.stringify(items));
+
+form.reset();
+success.style.display="block";
+showSubmissions();
+
+window.scrollTo({top:0,behavior:"smooth"});
+});
+
+showSubmissions();
+</script>
+
+</body>
+</html>

@@ -4,181 +4,194 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
 <title>App Details | PayCheck</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101522;color:#fff;font-family:Arial,sans-serif}
-header{background:#1b2536;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:bold;color:#36d69a}
+header{background:#1b2536;padding:18px;text-align:center;border-bottom:1px solid #344258}
+header h1{margin:0;color:#36d69a}
+header p{margin:6px 0 0;color:#b9c5d6;font-size:13px}
+main{max-width:750px;margin:auto;padding:18px}
 a{color:#36d69a;text-decoration:none}
-main{max-width:750px;margin:auto;padding:20px}
-.card{background:#1b2536;padding:18px;border-radius:13px;margin:18px 0}
-h1{margin-bottom:8px}
+.back{display:inline-block;margin-bottom:18px}
+.card{background:#1b2536;border:1px solid #344258;border-radius:13px;padding:18px;margin-bottom:15px}
 h2{margin-top:0}
-.muted{color:#aab5c5;font-size:14px;line-height:1.5}
-.status{display:inline-block;background:#34445b;padding:7px 11px;border-radius:20px;font-size:13px;margin:5px 0}
-.row{padding:10px 0;border-bottom:1px solid #34445b}
-.row:last-child{border:0}
-.row strong{display:block;margin-bottom:5px}
-.btn{display:inline-block;background:#36d69a;color:#101522;padding:12px 16px;border-radius:8px;font-weight:bold;margin:6px 5px 6px 0;border:0;cursor:pointer}
-.btn.secondary{background:#34445b;color:white}
-.review{border-top:1px solid #34445b;padding:14px 0}
-.review:first-child{border-top:0}
-.stars{color:#ffd166;font-size:19px;letter-spacing:2px}
-.empty{color:#aab5c5;font-size:14px}
+h3{color:#36d69a;margin-bottom:8px}
+p{line-height:1.6;color:#d5ddeb}
+.small{font-size:13px;color:#aab7ca}
+.status{display:inline-block;padding:7px 11px;border-radius:20px;background:#493d20;color:#ffd875;font-size:12px;font-weight:bold}
+.warning{background:#39272b;color:#ffaaaa;padding:12px;border-radius:9px;font-size:13px;line-height:1.5}
+button,.btn{display:inline-block;background:#36d69a;color:#101522;padding:12px 15px;border:0;border-radius:8px;font-weight:bold;margin-top:8px;cursor:pointer}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 12px;border-radius:8px;border:1px solid #45536a;background:#101522;color:white}
+footer{text-align:center;color:#8190a5;padding:25px;font-size:12px}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">PayCheck</div>
-<a href="database.html">← App Database</a>
+<h1>PayCheck</h1>
+<p>Find apps that actually pay.</p>
 </header>
 
 <main>
-<div id="appContent"></div>
+<a class="back" href="database.html">← Back to apps</a>
+
+<div class="card">
+<h2 id="appName">Loading app...</h2>
+<p id="appDescription"></p>
+<span class="status" id="appStatus">Not independently verified</span>
+</div>
+
+<div class="card">
+<h3>App information</h3>
+<p><b>Category:</b> <span id="category"></span></p>
+<p><b>Developer:</b> <span id="developer"></span></p>
+<p><b>Cost:</b> <span id="cost"></span></p>
+<p><b>Withdrawal minimum:</b> <span id="minimum"></span></p>
+<p><b>Payment methods:</b> <span id="payment"></span></p>
+<p><b>Country availability:</b> <span id="country"></span></p>
+<a id="officialLink" class="btn" href="#" target="_blank" rel="noopener">Find app listing</a>
+</div>
+
+<div class="card">
+<h3>Payout evidence</h3>
+<p id="evidence"></p>
+<div class="warning">
+Important: A developer advertising rewards does not prove that users successfully receive money. PayCheck will only award Verified status after credible payout evidence has been independently checked.
+</div>
+</div>
+
+<div class="card">
+<h3>PayCheck assessment</h3>
+<p id="assessment"></p>
+<p class="small">Information may change. Always check the app's current terms and withdrawal conditions.</p>
+</div>
+
+<div class="card">
+<h3>Community reviews</h3>
+<p id="reviewSummary">No reviews recorded on this device yet.</p>
+<div id="reviewList"></div>
+<a id="reviewLink" class="btn" href="reviews.html">Write a review</a>
+</div>
+
+<div class="card">
+<h3>Report a payout problem</h3>
+<p>Experienced a failed withdrawal or unexpected payment restriction?</p>
+<a id="reportLink" class="btn" href="reports.html">Submit a report</a>
+</div>
+
 </main>
+
+<footer>PayCheck · Independent payout information</footer>
 
 <script>
 const apps = {
- freecash: {
-  name:"Freecash",
-  category:"Games & Rewards",
-  developer:"Almedia",
-  website:"https://freecash.com/",
-  description:"Freecash offers rewards for completing tasks, playing games and taking surveys. Available tasks and rewards depend on your country.",
-  cost:"Free to join. Some game offers may require purchases.",
-  withdrawal:"First PayPal cash-out is generally $25, but this can vary by region. Later withdrawals may have a lower minimum.",
-  payment:"PayPal and other methods depending on country.",
-  countries:"PayPal is officially supported in South Africa. Individual offers may have different country restrictions.",
-  evidence:"Official payout terms are documented. Independent payout evidence has not been independently verified by PayCheck.",
-  assessment:"Use caution. Check the reward requirements and withdrawal conditions before spending time or money.",
-  status:"Payout terms documented — independent verification pending"
- },
- mistplay: {
-  name:"Mistplay",
-  category:"Games & Rewards",
-  developer:"MISTPLAY",
-  website:"https://www.mistplay.com/",
-  description:"Mistplay rewards eligible users for playing selected mobile games. Rewards and available games vary by region.",
-  cost:"Free to join. Optional game purchases may exist.",
-  withdrawal:"No universal cash withdrawal minimum. Redemption depends on the rewards offered in your region.",
-  payment:"Gift cards and other rewards depending on country. PayPal availability varies.",
-  countries:"Reward availability in South Africa has not been confirmed.",
-  evidence:"Developer information describes its rewards system. Independent payout evidence for South Africa has not been verified.",
-  assessment:"Check the rewards catalogue in your region before investing time.",
-  status:"Country availability uncertain"
- },
- liteshort: {
-  name:"LiteShort: Dramas & Rewards",
-  category:"Short Dramas & Rewards",
-  developer:"OctoPaul Limited",
-  website:"https://play.google.com/store/search?q=LiteShort&c=apps",
-  description:"LiteShort advertises short dramas and coin rewards for eligible viewing activities.",
-  cost:"Advertised as free. Check for optional purchases and conditions.",
-  withdrawal:"Developer advertises PayPal withdrawals from US$10, subject to eligibility and review.",
-  payment:"PayPal, according to developer claims.",
-  countries:"South African eligibility has not been confirmed.",
-  evidence:"The advertised payout is a developer claim. PayCheck has not independently verified successful withdrawals.",
-  assessment:"Treat the cash rewards as unverified until reliable payout evidence is available.",
-  status:"Unverified payout claim"
- }
+freecash:{
+name:"Freecash",type:"Game and offer rewards",developer:"Almedia",cost:"Free to join; optional purchases may apply",minimum:"Varies by withdrawal method and country",payment:"PayPal and other methods, depending on location",country:"South Africa PayPal support is listed in official information; successful local payouts not independently confirmed here",evidence:"No independently verified South African payout evidence has been added yet.",assessment:"A rewards platform worth investigating. Check offer requirements, withdrawal rules and country restrictions before spending time or money.",link:"https://freecash.com"
+},
+mistplay:{
+name:"Mistplay",type:"Game rewards",developer:"Mistplay",cost:"Free; rewards earned by playing supported games",minimum:"Varies by reward and region",payment:"Gift cards and other rewards depending on country",country:"South African availability and reward options require confirmation",evidence:"No independently verified South African payout evidence has been added yet.",assessment:"A game rewards platform. Reward availability is regional, so do not assume South African users can redeem the same rewards as users elsewhere.",link:"https://www.mistplay.com"
+},
+justplay:{
+name:"JustPlay",type:"Game rewards",developer:"JustPlay GmbH",cost:"Free; optional purchases may apply",minimum:"Cash-out conditions vary by location",payment:"PayPal and other options where available",country:"Country-specific cash-out availability requires confirmation",evidence:"No independently verified South African payout evidence has been added yet.",assessment:"The developer's terms do not guarantee a particular payout. Check available withdrawal methods inside your own account.",link:"https://justplayapps.com"
+},
+cashgiraffe:{
+name:"Cash Giraffe",type:"Game rewards",developer:"JustDice",cost:"Free; optional purchases may apply",minimum:"Varies by reward and country",payment:"Reward options vary by region",country:"South African withdrawal support not confirmed",evidence:"No independently verified South African payout evidence has been added yet.",assessment:"Treat advertised rewards as claims until actual withdrawals are documented.",link:"https://justdice.io"
+},
+cashemall:{
+name:"Cash'em All",type:"Game rewards",developer:"JustDice",cost:"Free; optional purchases may apply",minimum:"Varies by region and reward",payment:"Available reward methods vary",country:"South African withdrawal support not confirmed",evidence:"No independently verified South African payout evidence has been added yet.",assessment:"Check whether the app offers a usable withdrawal method in your country before investing time.",link:"https://justdice.io"
+},
+swagbucks:{
+name:"Swagbucks",type:"Rewards, surveys and offers",developer:"Prodege",cost:"Free; optional purchases may apply",minimum:"Depends on redemption option",payment:"PayPal and gift cards where supported",country:"South African availability and redemption options require confirmation",evidence:"No independently verified South African payout evidence has been added yet.",assessment:"Offers and redemption choices differ by country. Check local eligibility before completing offers.",link:"https://www.swagbucks.com"
+},
+inboxdollars:{
+name:"InboxDollars",type:"Rewards and surveys",developer:"Prodege",cost:"Free; optional purchases may apply",minimum:"Subject to account and withdrawal rules",payment:"Payment options depend on eligibility",country:"Primarily US-focused; South African availability not confirmed",evidence:"No independently verified South African payout evidence has been added yet.",assessment:"Do not assume this US-focused service is suitable for South African users.",link:"https://www.inboxdollars.com"
+},
+kashkick:{
+name:"KashKick",type:"Rewards and offers",developer:"KashKick",cost:"Free; optional purchases may apply",minimum:"Subject to current withdrawal rules",payment:"Payment options depend on eligibility",country:"South African availability not confirmed",evidence:"No independently verified South African payout evidence has been added yet.",assessment:"Check country eligibility before signing up or completing offers.",link:"https://kashkick.com"
+},
+scrambly:{
+name:"Scrambly",type:"Game and offer rewards",developer:"Scrambly",cost:"Free; optional purchases may apply",minimum:"Varies by withdrawal option",payment:"Options depend on country and account",country:"South African availability not confirmed",evidence:"No independently verified South African payout evidence has been added yet.",assessment:"Treat payout claims cautiously until local withdrawal evidence is available.",link:"https://scrambly.io"
+},
+rewardedplay:{
+name:"Rewarded Play",type:"Game rewards",developer:"Influence Mobile",cost:"Free; optional purchases may apply",minimum:"Depends on reward redemption",payment:"Gift cards and supported rewards",country:"Primarily US-focused; South African availability not confirmed",evidence:"No independently verified South African payout evidence has been added yet.",assessment:"Reward availability is region-specific. Do not assume it works in South Africa.",link:"https://www.rewardedplay.com"
+},
+liteshort:{
+name:"LiteShort",type:"Short-drama app",developer:"Developer information requires confirmation",cost:"Free viewing options may include ads or paid features",minimum:"Cash reward withdrawal terms require confirmation",payment:"PayPal rewards are advertised in some promotions; actual availability requires confirmation",country:"South African cash-out support not confirmed",evidence:"No independently verified South African payout evidence has been added yet.",assessment:"Do not confuse promotional reward claims with confirmed withdrawals.",link:"https://play.google.com/store/search?q=LiteShort&c=apps"
+},
+nicereels:{
+name:"NiceReels - Reel & Earn",type:"Short-drama app",developer:"Developer information requires confirmation",cost:"Free viewing options may include ads or paid features",minimum:"Reward and withdrawal conditions require confirmation",payment:"Promotional payment claims require verification",country:"South African cash-out support not confirmed",evidence:"No independently verified South African payout evidence has been added yet.",assessment:"Check the actual withdrawal rules and independent user reports before spending time.",link:"https://play.google.com/store/search?q=NiceReels&c=apps"
+},
+dramabox:{
+name:"DramaBox",type:"Short-drama entertainment",developer:"StoryMatrix",cost:"Free episodes and optional paid features may be available",minimum:"No confirmed cash withdrawal programme",payment:"Not confirmed as a cash-earning platform",country:"Entertainment availability varies by region",evidence:"No confirmed cash payout programme has been established here.",assessment:"Listed as an entertainment app, not a verified earning app.",link:"https://play.google.com/store/search?q=DramaBox&c=apps"
+},
+reelshort:{
+name:"ReelShort",type:"Short-drama entertainment",developer:"NewLeaf Publishing",cost:"Free episodes and optional paid features may be available",minimum:"No confirmed cash withdrawal programme",payment:"Not confirmed as a cash-earning platform",country:"Entertainment availability varies by region",evidence:"No confirmed cash payout programme has been established here.",assessment:"A short-drama streaming service. Watching episodes does not automatically earn cash.",link:"https://play.google.com/store/search?q=ReelShort&c=apps"
+},
+shortmax:{
+name:"ShortMax",type:"Short-drama entertainment",developer:"Developer information requires confirmation",cost:"Free episodes and optional paid features may be available",minimum:"No confirmed cash withdrawal programme",payment:"Not confirmed as a cash-earning platform",country:"Entertainment availability varies by region",evidence:"No confirmed cash payout programme has been established here.",assessment:"Treat this as an entertainment service unless a genuine rewards programme is documented.",link:"https://play.google.com/store/search?q=ShortMax&c=apps"
+},
+netshort:{
+name:"NetShort",type:"Short-drama entertainment",developer:"Developer information requires confirmation",cost:"Free episodes and optional paid features may be available",minimum:"No confirmed cash withdrawal programme",payment:"Not confirmed as a cash-earning platform",country:"Entertainment availability varies by region",evidence:"No confirmed cash payout programme has been established here.",assessment:"No verified cash-earning feature has been established here.",link:"https://play.google.com/store/search?q=NetShort&c=apps"
+},
+goodshort:{
+name:"GoodShort",type:"Short-drama entertainment",developer:"Developer information requires confirmation",cost:"Free episodes and optional paid features may be available",minimum:"No confirmed cash withdrawal programme",payment:"Not confirmed as a cash-earning platform",country:"Entertainment availability varies by region",evidence:"No confirmed cash payout programme has been established here.",assessment:"Listed for entertainment discovery, not as a proven earning opportunity.",link:"https://play.google.com/store/search?q=GoodShort&c=apps"
+},
+dramawave:{
+name:"DramaWave",type:"Short-drama entertainment",developer:"Developer information requires confirmation",cost:"Free episodes and optional paid features may be available",minimum:"No confirmed cash withdrawal programme",payment:"Not confirmed as a cash-earning platform",country:"Entertainment availability varies by region",evidence:"No confirmed cash payout programme has been established here.",assessment:"Do not assume watching dramas results in cash payments.",link:"https://play.google.com/store/search?q=DramaWave&c=apps"
+},
+stardusttv:{
+name:"StardustTV",type:"Short-drama entertainment",developer:"Developer information requires confirmation",cost:"Free episodes and optional paid features may be available",minimum:"No confirmed cash withdrawal programme",payment:"Not confirmed as a cash-earning platform",country:"Entertainment availability varies by region",evidence:"No confirmed cash payout programme has been established here.",assessment:"Listed as an entertainment app until a genuine cash rewards programme is documented.",link:"https://play.google.com/store/search?q=StardustTV&c=apps"
+},
+freereels:{
+name:"FreeReels",type:"Short-drama app",developer:"Developer information requires confirmation",cost:"Free viewing options may include ads or paid features",minimum:"Cash withdrawal terms require confirmation",payment:"Cash rewards not independently confirmed",country:"South African cash-out support not confirmed",evidence:"No independently verified South African payout evidence has been added yet.",assessment:"Do not treat the name or promotional wording as proof of actual cash rewards.",link:"https://play.google.com/store/search?q=FreeReels&c=apps"
+}
 };
 
-function getReviews(){
- try{
-  const data=JSON.parse(localStorage.getItem("paycheck_reviews")||"[]");
-  return Array.isArray(data)?data:[];
- }catch(error){
-  return [];
- }
+const params=new URLSearchParams(window.location.search);
+const id=params.get("id");
+const app=apps[id];
+
+if(app){
+document.getElementById("appName").textContent=app.name;
+document.getElementById("appDescription").textContent=app.type;
+document.getElementById("category").textContent=app.type;
+document.getElementById("developer").textContent=app.developer;
+document.getElementById("cost").textContent=app.cost;
+document.getElementById("minimum").textContent=app.minimum;
+document.getElementById("payment").textContent=app.payment;
+document.getElementById("country").textContent=app.country;
+document.getElementById("evidence").textContent=app.evidence;
+document.getElementById("assessment").textContent=app.assessment;
+document.getElementById("officialLink").href=app.link;
+document.getElementById("reviewLink").href="reviews.html?app="+encodeURIComponent(id);
+document.getElementById("reportLink").href="reports.html?app="+encodeURIComponent(id);
+loadReviews();
+}else{
+document.getElementById("appName").textContent="App not found";
+document.getElementById("appDescription").textContent="Please return to the app database and select an app.";
+document.getElementById("officialLink").style.display="none";
+document.querySelectorAll(".card").forEach((card,index)=>{if(index>0)card.style.display="none";});
 }
 
-function showApp(){
- const params=new URLSearchParams(window.location.search);
- const id=params.get("id");
- const app=apps[id];
- const content=document.getElementById("appContent");
-
- if(!app){
-  content.innerHTML='<div class="card"><h1>App not found</h1><p class="muted">We could not find that app in the PayCheck database.</p><a class="btn" href="database.html">Return to Database</a></div>';
-  return;
- }
-
- const reviews=getReviews().filter(review=>review.app===id);
- const average=reviews.length?
-  reviews.reduce((total,review)=>total+Number(review.rating||0),0)/reviews.length:0;
-
- const stars=average?
-  "★".repeat(Math.round(average))+"☆".repeat(5-Math.round(average)):
-  "☆☆☆☆☆";
-
- content.innerHTML=`
- <h1>${app.name}</h1>
- <p class="muted">${app.category}</p>
- <span class="status">${app.status}</span>
-
- <div class="card">
- <h2>App Information</h2>
- <p>${app.description}</p>
- <div class="row"><strong>Developer</strong>${app.developer}</div>
- <div class="row"><strong>Cost</strong>${app.cost}</div>
- <div class="row"><strong>Minimum Withdrawal</strong>${app.withdrawal}</div>
- <div class="row"><strong>Payment Methods</strong>${app.payment}</div>
- <div class="row"><strong>Country Availability</strong>${app.countries}</div>
- <div class="row"><strong>Payout Evidence</strong>${app.evidence}</div>
- <div class="row"><strong>PayCheck Assessment</strong>${app.assessment}</div>
- <a class="btn" href="${app.website}" target="_blank" rel="noopener">Official App / Website</a>
- </div>
-
- <div class="card">
- <h2>Community Reviews</h2>
- <div class="stars">${stars}</div>
- <p><strong>${average?average.toFixed(1):"No rating yet"} / 5</strong></p>
- <p class="muted">${reviews.length} review(s) saved on this device for ${app.name}.</p>
- <a class="btn" href="reviews.html">Write a Review</a>
- <div id="reviewList"></div>
- <p class="muted">These are local demonstration reviews saved on this device. They are not public or independently verified.</p>
- </div>
-
- <a class="btn secondary" href="database.html">Back to Database</a>
- `;
-
- const list=document.getElementById("reviewList");
-
- if(reviews.length===0){
-  list.innerHTML='<p class="empty">No reviews saved for this app yet. Be the first to share your experience.</p>';
-  return;
- }
-
- reviews.slice().reverse().forEach(review=>{
-  const item=document.createElement("div");
-  item.className="review";
-
-  const rating=document.createElement("div");
-  rating.className="stars";
-  rating.textContent="★".repeat(Math.max(0,Math.min(5,Number(review.rating)||0)))+
-   "☆".repeat(5-Math.max(0,Math.min(5,Number(review.rating)||0)));
-
-  const date=document.createElement("p");
-  date.className="muted";
-  date.textContent=review.date||"Date not provided";
-
-  const experience=document.createElement("p");
-  experience.textContent=review.experience||"No written review.";
-
-  item.appendChild(rating);
-  item.appendChild(date);
-  item.appendChild(experience);
-  list.appendChild(item);
- });
+function loadReviews(){
+const reviews=JSON.parse(localStorage.getItem("paycheck_reviews")||"[]");
+const ownReviews=reviews.filter(review=>review.app===id);
+const summary=document.getElementById("reviewSummary");
+const list=document.getElementById("reviewList");
+if(!ownReviews.length)return;
+const average=ownReviews.reduce((sum,r)=>sum+Number(r.rating||0),0)/ownReviews.length;
+summary.textContent=ownReviews.length+" review(s) on this device · Average rating: "+average.toFixed(1)+"/5";
+ownReviews.forEach(review=>{
+const item=document.createElement("p");
+item.textContent="★".repeat(Number(review.rating||0))+" – "+(review.experience||"No written review");
+list.appendChild(item);
+});
 }
-
-showApp();
 </script>
-
 </body>
 </html>
+
 
 
 
