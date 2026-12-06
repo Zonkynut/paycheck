@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayCheck Connection Test</title>
+</head>
+<body style="background:#101522;color:white;font-family:Arial;text-align:center;padding:30px">
+
+<h1 style="color:#36d69a">PayCheck</h1>
+<h2>Database Connection Test</h2>
+<p id="result">Connecting...</p>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+async function testConnection() {
+    const result = document.getElementById("result");
+
+    try {
+        const { data, error } = await supabaseClient
+            .from("apps")
+            .select("id")
+            .limit(1);
+
+        if (error) throw error;
+
+        result.innerHTML = "<h2 style='color:#36d69a'>Connection successful!</h2><p>PayCheck is communicating with Supabase.</p>";
+
+    } catch (error) {
+        result.innerHTML = "<h2 style='color:#ff6b6b'>Connection failed</h2><p>" + error.message + "</p>";
+    }
+}
+
+testConnection();
+</script>
+
+</body>
+</html>
